@@ -1,7 +1,6 @@
 import {
   BookOpenText,
   Flame,
-  Heart,
   Notebook,
   Sparkle,
 } from '@phosphor-icons/react';

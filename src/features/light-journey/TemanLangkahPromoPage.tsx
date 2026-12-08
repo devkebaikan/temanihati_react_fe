@@ -10,7 +10,6 @@ import {
 } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { SeoHead } from '../../components/seo/SeoHead';
-import { ShareButton } from '../../components/ui/ShareModal';
 
 const highlights = [
   {

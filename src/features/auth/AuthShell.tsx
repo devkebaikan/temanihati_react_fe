@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight } from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -9,8 +9,7 @@ interface AuthShellProps {
   children: ReactNode;
 }
 
-export function AuthShell({ mode, title, subtitle, children }: AuthShellProps) {
-  const isLogin = mode === 'login';
+export function AuthShell({ title, subtitle, children }: AuthShellProps) {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden bg-[#faf6f4] text-[#2b1722] flex flex-col justify-between">
