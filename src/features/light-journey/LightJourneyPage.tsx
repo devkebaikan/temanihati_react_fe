@@ -11,7 +11,7 @@ import {
   UsersThree,
 } from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   formatIndonesianDate,
@@ -27,6 +27,7 @@ import { MoodGuidanceCard } from './components/MoodGuidanceCard';
 import { MoodGuidanceModal } from './components/MoodGuidanceModal';
 import { MoodIcon } from './components/MoodIcon';
 import { PohonAmalCard } from './components/PohonAmalCard';
+import { StreakCelebrationModal } from './components/StreakCelebrationModal';
 import { TaakhiGroupPanel } from './components/TaakhiGroupPanel';
 import { ShalatWidget } from '../shalat/ShalatWidget';
 import {
@@ -58,6 +59,7 @@ export function LightJourneyPage() {
   const [moodModalOpen, setMoodModalOpen] = useState(false);
   const [modalMood, setModalMood] = useState<KabarHatiMood | null>(null);
   const [modalQuote, setModalQuote] = useState<MoodQuote | null>(null);
+  const [streakModalOpen, setStreakModalOpen] = useState(false);
 
   const queryClient = useQueryClient();
   const { user, accessToken, setSession } = useAuthStore();
@@ -69,6 +71,19 @@ export function LightJourneyPage() {
     queryKey: ['light-journey', 'day', selectedDate],
     queryFn: () => fetchDayOverview(selectedDate),
   });
+
+  useEffect(() => {
+    if (!overview || overview.streak < 1) return;
+    const seenKey = `temanihati_streak_popup_seen_${todayStr}`;
+    try {
+      if (!localStorage.getItem(seenKey)) {
+        localStorage.setItem(seenKey, String(overview.streak));
+        setStreakModalOpen(true);
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [overview, todayStr]);
 
   const invalidateDay = () => {
     void queryClient.invalidateQueries({ queryKey: ['light-journey'] });
@@ -204,16 +219,26 @@ export function LightJourneyPage() {
         />
       )}
 
+      <StreakCelebrationModal
+        open={streakModalOpen}
+        streak={overview.streak}
+        onClose={() => setStreakModalOpen(false)}
+      />
+
       {/* Page Title */}
       <div className="flex items-center justify-between gap-2">
         <h1 className="font-display text-2xl sm:text-3xl font-semibold text-surface-700">
           Teman Langkah
         </h1>
         <div className="flex items-center gap-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-50 px-3 py-1 text-xs font-semibold text-surface-700 border border-surface-300 shadow-sm">
+          <button
+            type="button"
+            onClick={() => setStreakModalOpen(true)}
+            className="inline-flex items-center gap-1.5 rounded-full bg-surface-50 px-3 py-1 text-xs font-semibold text-surface-700 border border-surface-300 shadow-sm transition-colors hover:border-[#be416a]/40 hover:text-[#be416a] cursor-pointer"
+          >
             <Flame size={14} weight="fill" className="text-accent-500" />
             <span>{overview.streak} Hari Streak</span>
-          </span>
+          </button>
         </div>
       </div>
 

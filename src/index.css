@@ -279,6 +279,96 @@
   }
 }
 
+@keyframes flameCalmSway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.5deg) scale(1.03);
+  }
+}
+
+@keyframes flameFestiveDance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2.5deg) scale(1);
+  }
+  25% {
+    transform: translateY(-4px) rotate(2deg) scale(1.05, 1.07);
+  }
+  50% {
+    transform: translateY(-2px) rotate(-1.5deg) scale(1.02, 1.04);
+  }
+  75% {
+    transform: translateY(-5px) rotate(2.5deg) scale(1.06, 1.08);
+  }
+}
+
+@keyframes flameHaloPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes flameSparkleFloat {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0) scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.15) rotate(12deg);
+  }
+}
+
+@keyframes modalBounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(14px);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.02) translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.flame-calm {
+  transform-origin: 50% 85%;
+  animation: flameCalmSway 3.2s ease-in-out infinite;
+}
+
+.flame-festive {
+  transform-origin: 50% 85%;
+  animation: flameFestiveDance 2.2s ease-in-out infinite;
+}
+
+.flame-halo {
+  transform-origin: center;
+  animation: flameHaloPulse 2.6s ease-in-out infinite;
+}
+
+.flame-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flameSparkleFloat 2.4s ease-in-out infinite;
+}
+
+.animate-modal-bounce {
+  animation: modalBounceIn 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee {
     animation: none;
@@ -286,7 +376,12 @@
   }
   .pohon-sway,
   .pohon-mote,
-  .pohon-mote-delayed {
+  .pohon-mote-delayed,
+  .flame-calm,
+  .flame-festive,
+  .flame-halo,
+  .flame-sparkle,
+  .animate-modal-bounce {
     animation: none;
   }
 }
