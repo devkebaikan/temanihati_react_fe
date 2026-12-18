@@ -59,7 +59,7 @@ const programs = [
     id: 'journaling',
     icon: Notebook,
     tag: 'Fitur',
-    title: 'Jurnal Harian & Ruang Tadabbur',
+    title: 'Jurnal Harian & Ruang Refleksi',
     desc: 'Ruang pribadi untuk menuangkan isi hati, mensyukuri nikmat, dan mengevaluasi perjalanan spiritualmu. Dilengkapi refleksi ayat Al-Qur\'an setiap harinya.',
     features: [
       'Jurnal privat',

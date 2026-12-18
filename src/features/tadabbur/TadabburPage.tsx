@@ -164,7 +164,7 @@ export function TadabburPage() {
   const handleSave = (status: TadabburStatus) => {
     setFormError(null);
     if (content.trim().length < 10) {
-      setFormError('Catatan tadabbur minimal 10 karakter.');
+      setFormError('Catatan refleksi minimal 10 karakter.');
       return;
     }
     saveMutation.mutate(status);
@@ -172,7 +172,7 @@ export function TadabburPage() {
 
   const cardBg = nightMode
     ? 'border-[#3d2633] bg-[#24151e] text-[#f6ede9]'
-    : 'border-rose-100 bg-white text-[#2b1722]';
+    : 'border-primary-100 bg-white text-[#2b1722]';
   const mutedText = nightMode ? 'text-[#c9b2be]' : 'text-[#6c5260]';
 
   return (
@@ -191,9 +191,9 @@ export function TadabburPage() {
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="section-label !mb-1">Ruang Tadabbur</span>
+            <span className="section-label !mb-1">Ruang Refleksi</span>
             <h1 className="font-display text-2xl font-semibold sm:text-3xl">
-              Perjalanan Tadabbur
+              Perjalanan Refleksiku
             </h1>
             <p className={`mt-1 text-sm ${mutedText}`}>
               Catat perenungan ayat Al-Qur&apos;an secara pribadi atau bagikan ke
@@ -221,7 +221,7 @@ export function TadabburPage() {
               className="btn-primary text-xs px-4 py-2"
             >
               <Plus size={15} />
-              <span>Tulis Tadabbur</span>
+              <span>Tulis Refleksi</span>
             </button>
           </div>
         </div>
@@ -232,7 +232,7 @@ export function TadabburPage() {
         <section className={`rounded-3xl border p-6 shadow-soft ${cardBg}`}>
           <div className="flex items-center justify-between">
             <h2 className="font-display text-xl font-semibold">
-              {editingEntry ? 'Edit Catatan Tadabbur' : 'Tulis Tadabbur Baru'}
+              {editingEntry ? 'Edit Catatan Refleksi' : 'Tulis Refleksi Baru'}
             </h2>
             <button
               type="button"
@@ -240,7 +240,7 @@ export function TadabburPage() {
                 setShowEditor(false);
                 setSearchParams({});
               }}
-              className="rounded-full p-1.5 hover:bg-rose-500/10"
+              className="rounded-full p-1.5 hover:bg-primary-500/10"
               aria-label="Tutup editor"
             >
               <X size={18} />
@@ -248,7 +248,7 @@ export function TadabburPage() {
           </div>
 
           {formError && (
-            <div className="mt-4 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-800">
+            <div className="mt-4 rounded-2xl border border-primary-300 bg-primary-50 px-4 py-2.5 text-xs font-medium text-primary-800">
               {formError}
             </div>
           )}
@@ -256,14 +256,14 @@ export function TadabburPage() {
           {/* Ayat References (Max 10) */}
           <div className="mt-5 space-y-2.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold uppercase tracking-wider text-rose-500">
+              <label className="text-xs font-semibold uppercase tracking-wider text-primary-500">
                 Ayat Rujukan ({ayahRefs.length}/10)
               </label>
               {ayahRefs.length < 10 && (
                 <button
                   type="button"
                   onClick={addAyahRange}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-rose-500 hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary-500 hover:underline"
                 >
                   <Plus size={13} />
                   <span>Tambah Rujukan</span>
@@ -289,7 +289,7 @@ export function TadabburPage() {
                   className={`sm:col-span-6 rounded-2xl border px-3 py-2 text-sm ${
                     nightMode
                       ? 'border-[#4c3040] bg-[#1a0f15] text-[#f6ede9]'
-                      : 'border-rose-200 bg-blush-50/40 text-[#2b1722]'
+                      : 'border-primary-200 bg-blush-50/40 text-[#2b1722]'
                   }`}
                 >
                   {surahs.length > 0 ? (
@@ -319,7 +319,7 @@ export function TadabburPage() {
                   className={`sm:col-span-2 rounded-2xl border px-3 py-2 text-sm ${
                     nightMode
                       ? 'border-[#4c3040] bg-[#1a0f15] text-[#f6ede9]'
-                      : 'border-rose-200 bg-blush-50/40 text-[#2b1722]'
+                      : 'border-primary-200 bg-blush-50/40 text-[#2b1722]'
                   }`}
                 />
 
@@ -337,7 +337,7 @@ export function TadabburPage() {
                   className={`sm:col-span-3 rounded-2xl border px-3 py-2 text-sm ${
                     nightMode
                       ? 'border-[#4c3040] bg-[#1a0f15] text-[#f6ede9]'
-                      : 'border-rose-200 bg-blush-50/40 text-[#2b1722]'
+                      : 'border-primary-200 bg-blush-50/40 text-[#2b1722]'
                   }`}
                 />
 
@@ -345,7 +345,7 @@ export function TadabburPage() {
                   <button
                     type="button"
                     onClick={() => removeAyahRange(idx)}
-                    className="sm:col-span-1 flex justify-center text-rose-500 hover:text-rose-600"
+                    className="sm:col-span-1 flex justify-center text-primary-500 hover:text-primary-600"
                     aria-label="Hapus rujukan"
                   >
                     <Trash size={16} />
@@ -358,7 +358,7 @@ export function TadabburPage() {
           {/* Reflection Text */}
           <div className="mt-5">
             <div className="flex items-center justify-between">
-              <label className="text-sm font-medium">Catatan Tadabbur</label>
+              <label className="text-sm font-medium">Catatan Refleksi</label>
               <span className={`text-xs ${mutedText}`}>
                 {content.trim().length} karakter
               </span>
@@ -368,10 +368,10 @@ export function TadabburPage() {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="Apa pesan atau hikmah yang menyentuh hatimu dari ayat ini?"
-              className={`mt-1.5 w-full rounded-2xl border px-4 py-3 text-sm focus:border-rose-500 focus:outline-none ${
+              className={`mt-1.5 w-full rounded-2xl border px-4 py-3 text-sm focus:border-primary-500 focus:outline-none ${
                 nightMode
                   ? 'border-[#4c3040] bg-[#1a0f15] text-[#f6ede9]'
-                  : 'border-rose-200 bg-blush-50/40 text-[#2b1722]'
+                  : 'border-primary-200 bg-blush-50/40 text-[#2b1722]'
               }`}
             />
           </div>
@@ -392,23 +392,23 @@ export function TadabburPage() {
               value={whatToCarry}
               onChange={(e) => setWhatToCarry(e.target.value)}
               placeholder="Satu langkah nyata atau doa yang ingin diamalkan hari ini..."
-              className={`mt-1.5 w-full rounded-2xl border px-4 py-2.5 text-sm focus:border-rose-500 focus:outline-none ${
+              className={`mt-1.5 w-full rounded-2xl border px-4 py-2.5 text-sm focus:border-primary-500 focus:outline-none ${
                 nightMode
                   ? 'border-[#4c3040] bg-[#1a0f15] text-[#f6ede9]'
-                  : 'border-rose-200 bg-blush-50/40 text-[#2b1722]'
+                  : 'border-primary-200 bg-blush-50/40 text-[#2b1722]'
               }`}
             />
           </div>
 
           {/* Privacy & Actions */}
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-rose-100/40 pt-4">
-            <div className="inline-flex rounded-full border border-rose-200 p-0.5">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-primary-100/40 pt-4">
+            <div className="inline-flex rounded-full border border-primary-200 p-0.5">
               <button
                 type="button"
                 onClick={() => setVisibility('PRIVATE')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   visibility === 'PRIVATE'
-                    ? 'bg-rose-500 text-white'
+                    ? 'bg-primary-500 text-white'
                     : mutedText
                 }`}
               >
@@ -420,7 +420,7 @@ export function TadabburPage() {
                 onClick={() => setVisibility('PUBLIC')}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   visibility === 'PUBLIC'
-                    ? 'bg-rose-500 text-white'
+                    ? 'bg-primary-500 text-white'
                     : mutedText
                 }`}
               >
@@ -434,7 +434,7 @@ export function TadabburPage() {
                 type="button"
                 disabled={saveMutation.isPending}
                 onClick={() => handleSave('DRAFT')}
-                className="rounded-full border border-rose-200 px-4 py-2 text-xs font-semibold text-rose-600 hover:bg-rose-50"
+                className="rounded-full border border-primary-200 px-4 py-2 text-xs font-semibold text-primary-600 hover:bg-primary-50"
               >
                 Simpan Draf
               </button>
@@ -452,10 +452,10 @@ export function TadabburPage() {
       )}
 
       {/* Tabs */}
-      <div className="inline-flex rounded-full border border-rose-100 bg-white p-1 shadow-card">
+      <div className="inline-flex rounded-full border border-primary-100 bg-white p-1 shadow-card">
         {[
           { id: 'mine', label: `Catatan Saya (${myEntries.length})` },
-          { id: 'public', label: `Tadabbur Komunitas (${publicEntries.length})` },
+          { id: 'public', label: `Refleksi Komunitas (${publicEntries.length})` },
         ].map((tab) => (
           <button
             key={tab.id}
@@ -463,8 +463,8 @@ export function TadabburPage() {
             onClick={() => setActiveTab(tab.id as TabKey)}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
               activeTab === tab.id
-                ? 'bg-rose-500 text-white'
-                : 'text-[#6c5260] hover:text-rose-700'
+                ? 'bg-primary-500 text-white'
+                : 'text-[#6c5260] hover:text-primary-700'
             }`}
           >
             {tab.label}
@@ -476,11 +476,11 @@ export function TadabburPage() {
       {activeTab === 'mine' ? (
         loadingMine ? (
           <div className={`rounded-3xl border p-6 text-sm ${cardBg}`}>
-            Memuat catatan tadabburmu...
+            Memuat catatan refleksimu...
           </div>
         ) : myEntries.length === 0 ? (
           <div className={`rounded-3xl border p-8 text-center text-sm ${cardBg}`}>
-            Belum ada catatan tadabbur. Mulai tulis perenungan pertamamu!
+            Belum ada catatan refleksi. Mulai tulis perenungan pertamamu!
           </div>
         ) : (
           <div className="space-y-4">
@@ -492,7 +492,7 @@ export function TadabburPage() {
                       <Link
                         key={idx}
                         to={`/quran/${ref.surahNumber}#ayat-${ref.startAyah}`}
-                        className="inline-flex items-center gap-1 rounded-full bg-blush-50 px-3 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+                        className="inline-flex items-center gap-1 rounded-full bg-blush-50 px-3 py-1 text-xs font-semibold text-primary-800 hover:bg-primary-100"
                       >
                         <BookOpenText size={13} />
                         <span>
@@ -510,16 +510,16 @@ export function TadabburPage() {
                     <button
                       type="button"
                       onClick={() => openEditEditor(entry)}
-                      className="rounded-full p-1.5 text-rose-500 hover:bg-rose-500/10"
-                      aria-label="Edit tadabbur"
+                      className="rounded-full p-1.5 text-primary-500 hover:bg-primary-500/10"
+                      aria-label="Edit refleksi"
                     >
                       <PencilSimple size={16} />
                     </button>
                     <button
                       type="button"
                       onClick={() => deleteMutation.mutate(entry.id)}
-                      className="rounded-full p-1.5 text-rose-500 hover:bg-rose-500/10"
-                      aria-label="Hapus tadabbur"
+                      className="rounded-full p-1.5 text-primary-500 hover:bg-primary-500/10"
+                      aria-label="Hapus refleksi"
                     >
                       <Trash size={16} />
                     </button>
@@ -535,10 +535,10 @@ export function TadabburPage() {
                     className={`mt-4 rounded-2xl border p-3.5 text-xs ${
                       nightMode
                         ? 'border-[#4c3040] bg-[#1a0f15]'
-                        : 'border-rose-100 bg-blush-50/50'
+                        : 'border-primary-100 bg-blush-50/50'
                     }`}
                   >
-                    <p className="font-semibold text-rose-500">
+                    <p className="font-semibold text-primary-500">
                       Yang Ingin Saya Bawa:
                     </p>
                     <p className="mt-1">{entry.whatToCarry}</p>
@@ -550,11 +550,11 @@ export function TadabburPage() {
         )
       ) : loadingPublic ? (
         <div className={`rounded-3xl border p-6 text-sm ${cardBg}`}>
-          Memuat tadabbur komunitas...
+          Memuat refleksi komunitas...
         </div>
       ) : publicEntries.length === 0 ? (
         <div className={`rounded-3xl border p-8 text-center text-sm ${cardBg}`}>
-          Belum ada tadabbur komunitas yang dipublikasikan.
+          Belum ada refleksi komunitas yang dipublikasikan.
         </div>
       ) : (
         <div className="space-y-4">
@@ -562,7 +562,7 @@ export function TadabburPage() {
             <article key={entry.id} className={`rounded-3xl border p-6 shadow-card ${cardBg}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-100 text-xs font-semibold text-rose-800">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-xs font-semibold text-primary-800">
                     {(entry.user?.profile?.fullName ?? 'S').charAt(0).toUpperCase()}
                   </span>
                   <div>
@@ -584,7 +584,7 @@ export function TadabburPage() {
                     <Link
                       key={idx}
                       to={`/quran/${ref.surahNumber}#ayat-${ref.startAyah}`}
-                      className="inline-flex items-center gap-1 rounded-full bg-blush-50 px-3 py-1 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+                      className="inline-flex items-center gap-1 rounded-full bg-blush-50 px-3 py-1 text-xs font-semibold text-primary-800 hover:bg-primary-100"
                     >
                       <BookOpenText size={13} />
                       <span>
@@ -605,10 +605,10 @@ export function TadabburPage() {
                   className={`mt-4 rounded-2xl border p-3.5 text-xs ${
                     nightMode
                       ? 'border-[#4c3040] bg-[#1a0f15]'
-                      : 'border-rose-100 bg-blush-50/50'
+                      : 'border-primary-100 bg-blush-50/50'
                   }`}
                 >
-                  <p className="font-semibold text-rose-500">
+                  <p className="font-semibold text-primary-500">
                     Hikmah yang Dibawa:
                   </p>
                   <p className="mt-1">{entry.whatToCarry}</p>

@@ -173,7 +173,7 @@ export function TemanLangkahPromoPage() {
           </h2>
           <p className="mx-auto max-w-xl text-sm text-[#6c5260]">
             Buat akun dalam hitungan detik dan akses tracker ibadah harian,
-            ruang tadabbur, kelas pembinaan, serta kegiatan komunitas Temani
+            ruang refleksi, kelas pembinaan, serta kegiatan komunitas Temani
             Hati.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-3 pt-2">

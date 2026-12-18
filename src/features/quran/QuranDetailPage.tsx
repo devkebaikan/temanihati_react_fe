@@ -458,7 +458,7 @@ export function QuranDetailPage() {
                       className="inline-flex items-center gap-1 rounded-full bg-blush-50 px-2.5 py-1 text-xs font-medium text-[#6c5260] hover:bg-rose-100 hover:text-rose-800"
                     >
                       <Notebook size={13} />
-                      <span>Tadabbur</span>
+                      <span>Refleksi</span>
                     </Link>
                   </div>
                 </div>

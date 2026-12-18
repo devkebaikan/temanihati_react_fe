@@ -28,7 +28,7 @@ const sidebarGroups = [
       { to: '/teman-langkah', label: 'Teman Langkah', icon: Sparkle },
       { to: '/quran', label: 'Al-Qur\'an', icon: BookOpenText },
       { to: '/doa', label: 'Doa & Dzikir', icon: HandsPraying },
-      { to: '/tadabbur', label: 'Ruang Tadabbur', icon: Notebook },
+      { to: '/tadabbur', label: 'Ruang Refleksi', icon: Notebook },
       { to: '/my-courses', label: 'Kelas Saya', icon: GraduationCap },
     ],
   },

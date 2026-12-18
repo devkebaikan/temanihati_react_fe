@@ -94,7 +94,7 @@ export function DashboardPage() {
         <Link to="/tadabbur" className="card card-hover block">
           <div className="flex items-center justify-between">
             <h2 className="font-display text-lg font-semibold text-[#2b1722]">
-              Ruang Tadabbur
+              Ruang Refleksi
             </h2>
             <Notebook size={20} className="text-[#be416a]" />
           </div>

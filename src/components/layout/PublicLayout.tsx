@@ -42,7 +42,7 @@ const belajarDropdownLinks = [
   {
     to: '/doa',
     label: 'Doa & Dzikir',
-    desc: 'Kumpulan doa harian dan dzikir pagi-petang',
+    desc: "Al-Ma'tsurat Sugro & Kubro serta doa harian",
     icon: BookBookmark,
   },
   {

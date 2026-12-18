@@ -656,7 +656,7 @@ export function ProfilePage() {
             </div>
             <p className="text-xs text-[#6c5260]">
               Tindakan ini permanen dan menghapus seluruh data Teman Langkah dan
-              Tadabburmu. Ketik <strong>HAPUS AKUN</strong>{' '}
+              Refleksimu. Ketik <strong>HAPUS AKUN</strong>{' '}
               untuk melanjutkan.
             </p>
             <div className="flex flex-wrap gap-2">

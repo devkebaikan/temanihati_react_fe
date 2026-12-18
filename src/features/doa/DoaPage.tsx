@@ -1,5 +1,6 @@
 import {
   ArrowCounterClockwise,
+  BookOpenText,
   Check,
   CheckCircle,
   Copy,
@@ -26,19 +27,39 @@ import {
   toggleAmalanApi,
 } from '../light-journey/lightJourneyApi';
 import {
-  DZIKIR_PAGI,
-  DZIKIR_PETANG,
+  getAlmatsuratList,
+  type AlmatsuratTime,
   type DzikirItem,
 } from './doaData';
 import { fetchPaginatedDoa } from './doaApi';
 
-type TabKey = 'pagi' | 'petang' | 'doa';
+type TabKey = 'sugro' | 'kubro' | 'doa';
+
+const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+
+function toArabicDigits(num: number): string {
+  return String(num)
+    .split('')
+    .map((d) => ARABIC_DIGITS[Number(d)] ?? d)
+    .join('');
+}
 
 export function DoaPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialTab = (searchParams.get('tab') as TabKey) || 'pagi';
+  const rawTab = searchParams.get('tab');
+  const rawTime = searchParams.get('waktu');
+
   const [activeTab, setActiveTab] = useState<TabKey>(
-    ['pagi', 'petang', 'doa'].includes(initialTab) ? initialTab : 'pagi',
+    rawTab === 'kubro' ? 'kubro' : rawTab === 'doa' ? 'doa' : 'sugro',
+  );
+  const [almatsuratTime, setAlmatsuratTime] = useState<AlmatsuratTime>(
+    rawTime === 'pagi' || rawTime === 'petang'
+      ? rawTime
+      : rawTab === 'pagi' || rawTab === 'petang'
+        ? rawTab
+        : new Date().getHours() >= 15
+          ? 'petang'
+          : 'pagi',
   );
 
   const [counts, setCounts] = useState<Record<string, number>>({});
@@ -60,11 +81,11 @@ export function DoaPage() {
   });
 
   const targetDzikirTitle =
-    activeTab === 'pagi'
-      ? 'Dzikir Pagi'
-      : activeTab === 'petang'
-        ? 'Dzikir Petang'
-        : null;
+    activeTab !== 'doa'
+      ? almatsuratTime === 'pagi'
+        ? 'Dzikir Pagi'
+        : 'Dzikir Petang'
+      : null;
 
   const matchingLjAmalan = useMemo(() => {
     if (!ljDay || !targetDzikirTitle) return null;
@@ -93,7 +114,19 @@ export function DoaPage() {
 
   const handleTabChange = (tab: TabKey) => {
     setActiveTab(tab);
-    setSearchParams({ tab });
+    if (tab === 'doa') {
+      setSearchParams({ tab });
+    } else {
+      setSearchParams({ tab, waktu: almatsuratTime });
+    }
+    setLjFeedback(null);
+  };
+
+  const handleTimeChange = (time: AlmatsuratTime) => {
+    setAlmatsuratTime(time);
+    if (activeTab !== 'doa') {
+      setSearchParams({ tab: activeTab, waktu: time });
+    }
     setLjFeedback(null);
   };
 
@@ -171,7 +204,11 @@ export function DoaPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const dzikirList = activeTab === 'pagi' ? DZIKIR_PAGI : DZIKIR_PETANG;
+  const dzikirList = useMemo(
+    () =>
+      activeTab === 'doa' ? [] : getAlmatsuratList(activeTab, almatsuratTime),
+    [activeTab, almatsuratTime],
+  );
   const completedDzikirCount = dzikirList.filter(
     (item) => (counts[item.id] ?? 0) >= item.targetCount,
   ).length;
@@ -179,18 +216,18 @@ export function DoaPage() {
   return (
     <div className="container-xl py-8 sm:py-12">
       <SeoHead
-        title="Doa & Dzikir Harian (Al-Ma'tsurat)"
-        description="Kumpulan dzikir pagi, dzikir petang, dan doa harian lengkap dengan penghitung tasbih interaktif di Temani Hati."
+        title="Doa & Al-Ma'tsurat (Sugro & Kubro)"
+        description="Bacaan Al-Ma'tsurat Sugro dan Kubro (pagi & petang) serta kumpulan doa harian lengkap dengan penghitung tasbih interaktif di Temani Hati."
       />
       {/* Header */}
       <section className="card bg-petal-soft">
         <div className="flex items-center justify-between gap-3">
-          <span className="section-label !mb-0">Dzikir &amp; Doa Harian</span>
+          <span className="section-label !mb-0">Al-Ma&apos;tsurat &amp; Doa Harian</span>
           <ShareButton
             iconOnly
-            title="Doa & Dzikir Harian - Temani Hati"
-            description="Dzikir pagi-petang dan kumpulan doa harian lengkap dengan tasbih interaktif"
-            label="Bagikan Halaman Doa & Dzikir"
+            title="Doa & Al-Ma'tsurat - Temani Hati"
+            description="Al-Ma'tsurat Sugro & Kubro (pagi & petang) dan kumpulan doa harian lengkap dengan tasbih interaktif"
+            label="Bagikan Halaman Doa & Al-Ma'tsurat"
           />
         </div>
 
@@ -200,15 +237,17 @@ export function DoaPage() {
               Doa &amp; Al-Ma&apos;tsurat
             </h1>
             <p className="mt-1.5 text-sm text-[#6c5260] max-w-xl leading-relaxed">
-              Tenangkan hati dengan dzikir pagi, dzikir petang, dan kumpulan doa
-              pilihan lengkap dengan penghitung tasbih interaktif.
+              Tenangkan hati dengan Al-Ma&apos;tsurat Sugro &amp; Kubro (pagi dan
+              petang) serta kumpulan doa pilihan lengkap dengan penghitung tasbih
+              interaktif.
             </p>
           </div>
 
           {activeTab !== 'doa' && (
             <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#ebd9e0] bg-white px-4 py-2.5 shadow-sm md:block md:shrink-0 md:py-3 md:text-right">
               <p className="text-xs md:text-[11px] font-medium text-[#6c5260]">
-                Progres {activeTab === 'pagi' ? 'Dzikir Pagi' : 'Dzikir Petang'}
+                Progres {activeTab === 'sugro' ? 'Sugro' : 'Kubro'} (
+                {almatsuratTime === 'pagi' ? 'Pagi' : 'Petang'})
               </p>
               <p className="font-display text-base md:text-lg font-semibold text-[#be416a] tabular-nums">
                 {completedDzikirCount} / {dzikirList.length} Bacaan
@@ -227,30 +266,30 @@ export function DoaPage() {
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === 'pagi'}
-              onClick={() => handleTabChange('pagi')}
+              aria-selected={activeTab === 'sugro'}
+              onClick={() => handleTabChange('sugro')}
               className={`inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2 text-[11px] font-semibold transition-colors sm:px-4 sm:py-1.5 sm:text-xs ${
-                activeTab === 'pagi'
+                activeTab === 'sugro'
                   ? 'bg-[#be416a] text-white shadow-sm'
                   : 'text-[#6c5260] hover:text-[#be416a]'
               }`}
             >
-              <SunHorizon size={15} className="hidden sm:block shrink-0" aria-hidden="true" />
-              <span className="truncate">Dzikir Pagi</span>
+              <BookOpenText size={15} className="hidden sm:block shrink-0" aria-hidden="true" />
+              <span className="truncate">Al-Ma&apos;tsurat Sugro</span>
             </button>
             <button
               type="button"
               role="tab"
-              aria-selected={activeTab === 'petang'}
-              onClick={() => handleTabChange('petang')}
+              aria-selected={activeTab === 'kubro'}
+              onClick={() => handleTabChange('kubro')}
               className={`inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2 text-[11px] font-semibold transition-colors sm:px-4 sm:py-1.5 sm:text-xs ${
-                activeTab === 'petang'
+                activeTab === 'kubro'
                   ? 'bg-[#be416a] text-white shadow-sm'
                   : 'text-[#6c5260] hover:text-[#be416a]'
               }`}
             >
-              <MoonStars size={15} className="hidden sm:block shrink-0" aria-hidden="true" />
-              <span className="truncate">Dzikir Petang</span>
+              <Sparkle size={15} className="hidden sm:block shrink-0" aria-hidden="true" />
+              <span className="truncate">Al-Ma&apos;tsurat Kubro</span>
             </button>
             <button
               type="button"
@@ -293,6 +332,50 @@ export function DoaPage() {
             </button>
           )}
         </div>
+
+        {activeTab !== 'doa' && (
+          <div className="mt-4 flex flex-col gap-2.5 border-t border-[#ebd9e0]/80 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-2.5">
+              <span className="text-xs font-medium text-[#6c5260]">Waktu bacaan:</span>
+              <div
+                role="group"
+                aria-label="Pilih waktu Al-Ma'tsurat"
+                className="inline-flex rounded-full border border-[#ebd9e0] bg-white p-0.5"
+              >
+                <button
+                  type="button"
+                  onClick={() => handleTimeChange('pagi')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                    almatsuratTime === 'pagi'
+                      ? 'bg-[#be416a] text-white shadow-sm'
+                      : 'text-[#6c5260] hover:text-[#be416a]'
+                  }`}
+                >
+                  <SunHorizon size={14} aria-hidden="true" />
+                  <span>Pagi</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTimeChange('petang')}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
+                    almatsuratTime === 'petang'
+                      ? 'bg-[#be416a] text-white shadow-sm'
+                      : 'text-[#6c5260] hover:text-[#be416a]'
+                  }`}
+                >
+                  <MoonStars size={14} aria-hidden="true" />
+                  <span>Petang</span>
+                </button>
+              </div>
+            </div>
+
+            <p className="text-xs text-[#6c5260]">
+              {activeTab === 'sugro'
+                ? 'Wazifah Sugro (ringkas · 30 bacaan)'
+                : 'Wazifah Kubro (lengkap · 41 bacaan)'}
+            </p>
+          </div>
+        )}
 
         {ljFeedback && (
           <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-800">
@@ -387,9 +470,25 @@ export function DoaPage() {
                   </div>
                 </div>
 
-                <p className="font-arabic mt-5 text-right text-3xl leading-[2.3] text-[#2b1722]">
-                  {item.arabic}
-                </p>
+                {item.verses && item.verses.length > 0 ? (
+                  <div
+                    dir="rtl"
+                    className="font-arabic mt-5 text-justify text-3xl leading-[2.85] text-[#2b1722]"
+                  >
+                    {item.verses.map((verse) => (
+                      <span key={verse.number}>
+                        {verse.arabic}{' '}
+                        <span className="inline-block px-1 text-[#be416a] select-none">
+                          ﴿{toArabicDigits(verse.number)}﴾
+                        </span>{' '}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="font-arabic mt-5 text-right text-3xl leading-[2.3] text-[#2b1722]">
+                    {item.arabic}
+                  </p>
+                )}
                 <p className="mt-4 text-sm italic text-[#982d50]">
                   {item.latin}
                 </p>

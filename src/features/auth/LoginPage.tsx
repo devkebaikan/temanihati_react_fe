@@ -55,11 +55,11 @@ export function LoginPage() {
     <AuthShell
       mode="login"
       title="Selamat Datang"
-      subtitle="Masuk untuk melanjutkan Teman Langkah dan catatan tadabburmu."
+      subtitle="Masuk untuk melanjutkan Teman Langkah dan catatan refleksimu."
     >
       <SeoHead
         title="Masuk Akun"
-        description="Masuk ke akun Temani Hati untuk mengakses Teman Langkah, catatan tadabbur, kelas, dan kegiatan."
+        description="Masuk ke akun Temani Hati untuk mengakses Teman Langkah, catatan refleksi, kelas, dan kegiatan."
       />
 
       {serverError && (

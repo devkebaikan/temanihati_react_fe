@@ -68,7 +68,7 @@ export function RegisterPage() {
     <AuthShell
       mode="register"
       title="Mulai Perjalananmu"
-      subtitle="Buat akun Temani Hati untuk mencatat ibadah, hafalan, dan tadabbur."
+      subtitle="Buat akun Temani Hati untuk mencatat ibadah, hafalan, dan refleksi."
     >
       <SeoHead
         title="Daftar Akun"

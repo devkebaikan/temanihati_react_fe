@@ -111,7 +111,7 @@ const spiritualTools = [
     badge: 'Tanpa daftar',
   },
   {
-    title: 'Ruang Tadabbur',
+    title: 'Ruang Refleksi',
     desc: 'Catat refleksi ayat harian',
     to: '/tadabbur',
     icon: Notebook,
